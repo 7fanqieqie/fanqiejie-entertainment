@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>范茄茄娱乐 · 分享日常，快乐加倍</title>
+  <meta name="description" content="范茄茄娱乐——像微博一样分享图文日常的快乐社区，所有人都能注册加入。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%85%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ 顶部导航 ============ -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/home" aria-label="范茄茄娱乐首页">
+        <span class="brand-logo">🍅</span>
+        <span class="brand-name">范茄茄<span class="brand-accent">娱乐</span></span>
+      </a>
+
+      <nav class="topnav" id="topNav">
+        <a href="#/home" data-route="home">首页</a>
+        <a href="#/explore" data-route="explore">发现</a>
+      </nav>
+
+      <div class="topbar-right">
+        <button class="btn btn-primary btn-compose" id="composeBtnTop" type="button">
+          <span class="btn-plus">＋</span><span class="btn-compose-text">发动态</span>
+        </button>
+        <div id="userArea" class="user-area">
+          <!-- 未登录：登录/注册按钮；已登录：头像下拉，由 JS 渲染 -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ 主体三栏布局 ============ -->
+  <main class="layout">
+
+    <!-- 左侧导航 -->
+    <aside class="sidebar sidebar-left" id="sidebarLeft">
+      <nav class="side-nav">
+        <a href="#/home" data-route="home" class="side-item">
+          <span class="side-ico">🏠</span><span>首页</span>
+        </a>
+        <a href="#/explore" data-route="explore" class="side-item">
+          <span class="side-ico">🧭</span><span>发现</span>
+        </a>
+        <a href="#/me" data-route="me" class="side-item side-me" id="sideMe">
+          <span class="side-ico">👤</span><span>我的主页</span>
+        </a>
+      </nav>
+
+      <div class="side-card" id="sideAuthCard">
+        <div class="side-card-title">加入范茄茄娱乐</div>
+        <p class="side-card-text">注册账号，发布图文日常，和大家一起快乐冲浪～</p>
+        <button class="btn btn-primary btn-block" id="sideLoginBtn" type="button">登录 / 注册</button>
+      </div>
+
+      <div class="side-footer">
+        <div>© 2026 范茄茄娱乐</div>
+        <div class="side-footer-sub">分享日常 · 快乐加倍</div>
+      </div>
+    </aside>
+
+    <!-- 中间内容区（JS 渲染） -->
+    <section class="content" id="content">
+      <div class="loading-box">正在加载…</div>
+    </section>
+
+    <!-- 右侧栏 -->
+    <aside class="sidebar sidebar-right" id="sidebarRight">
+      <div class="side-card">
+        <div class="side-card-title">🔥 热门话题</div>
+        <div id="hotTags" class="hot-tags">
+          <div class="muted small">加载中…</div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <div class="side-card-title">📣 社区公告</div>
+        <p class="side-card-text">
+          欢迎来到 <b>范茄茄娱乐</b>！这里可以发图文、晒日常、点赞评论。
+          本站对所有人开放注册，文明冲浪，快乐分享～
+        </p>
+      </div>
+
+      <div class="side-card">
+        <div class="side-card-title">✨ 关于本站</div>
+        <p class="side-card-text small">
+          范茄茄娱乐是一个轻量的图文社交小站，数据由 Supabase 提供支持，
+          网站托管于 GitHub Pages，全球均可访问。
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ============ 移动端底部导航 ============ -->
+  <nav class="mobile-tabbar" id="mobileTabbar">
+    <a href="#/home" data-route="home" class="tab-item">
+      <span class="tab-ico">🏠</span><span>首页</span>
+    </a>
+    <a href="#/explore" data-route="explore" class="tab-item">
+      <span class="tab-ico">🧭</span><span>发现</span>
+    </a>
+    <button class="tab-compose" id="composeBtnMobile" type="button" aria-label="发动态">＋</button>
+    <a href="#/me" data-route="me" class="tab-item">
+      <span class="tab-ico">👤</span><span>我的</span>
+    </a>
+    <a href="#/explore" data-route="explore" class="tab-item tab-search" id="tabSearch">
+      <span class="tab-ico">🔍</span><span>搜索</span>
+    </a>
+  </nav>
+
+  <!-- ============ 登录 / 注册 弹窗 ============ -->
+  <div class="modal-mask" id="authModal" hidden>
+    <div class="modal auth-modal" role="dialog" aria-modal="true" aria-label="登录或注册">
+      <button class="modal-close" data-close="authModal" type="button" aria-label="关闭">✕</button>
+      <div class="auth-brand">
+        <span class="brand-logo big">🍅</span>
+        <div class="auth-title">范茄茄娱乐</div>
+        <div class="auth-sub">分享日常，快乐加倍</div>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login" type="button">登录</button>
+        <button class="auth-tab" data-auth-tab="register" type="button">注册</button>
+      </div>
+
+      <!-- 登录表单 -->
+      <form id="loginForm" class="auth-form" novalidate>
+        <label class="field">
+          <span class="field-label">邮箱</span>
+          <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" required />
+        </label>
+        <label class="field">
+          <span class="field-label">密码</span>
+          <input type="password" id="loginPassword" placeholder="请输入密码" autocomplete="current-password" required />
+        </label>
+        <div class="form-error" id="loginError" hidden></div>
+        <button class="btn btn-primary btn-block btn-lg" type="submit" id="loginSubmit">登 录</button>
+        <div class="auth-switch">还没有账号？<a href="javascript:void(0)" data-switch-auth="register">立即注册</a></div>
+      </form>
+
+      <!-- 注册表单 -->
+      <form id="registerForm" class="auth-form" hidden novalidate>
+        <label class="field">
+          <span class="field-label">昵称 <em>*</em></span>
+          <input type="text" id="regNickname" placeholder="大家怎么称呼你？" maxlength="20" required />
+        </label>
+        <label class="field">
+          <span class="field-label">用户名（选填，唯一）</span>
+          <input type="text" id="regUsername" placeholder="英文/数字，如 fanqiejie" maxlength="24" />
+        </label>
+        <label class="field">
+          <span class="field-label">邮箱 <em>*</em></span>
+          <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email" required />
+        </label>
+        <label class="field">
+          <span class="field-label">密码 <em>*</em></span>
+          <input type="password" id="regPassword" placeholder="至少 6 位" autocomplete="new-password" minlength="6" required />
+        </label>
+        <div class="form-error" id="registerError" hidden></div>
+        <button class="btn btn-primary btn-block btn-lg" type="submit" id="registerSubmit">注册并进入</button>
+        <div class="auth-switch">已有账号？<a href="javascript:void(0)" data-switch-auth="login">直接登录</a></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ 发布动态 弹窗 ============ -->
+  <div class="modal-mask" id="composerModal" hidden>
+    <div class="modal composer-modal" role="dialog" aria-modal="true" aria-label="发布动态">
+      <div class="composer-head">
+        <button class="modal-close" data-close="composerModal" type="button" aria-label="关闭">✕</button>
+        <div class="composer-title">发布新动态</div>
+      </div>
+      <div class="composer-body">
+        <div class="composer-user">
+          <div class="avatar" id="composerAvatar"></div>
+          <div>
+            <div class="composer-nick" id="composerNick"></div>
+            <div class="composer-username" id="composerUsername"></div>
+          </div>
+        </div>
+        <textarea id="composerText" class="composer-text" rows="5"
+          placeholder="分享你的日常、心情、美食、风景…… 用 #话题# 让更多人看到你！" maxlength="2000"></textarea>
+        <div class="composer-counter"><span id="composerCount">0</span>/2000</div>
+
+        <div class="img-preview-grid" id="imgPreviewGrid"></div>
+
+        <div class="composer-foot">
+          <label class="img-add-btn" id="imgAddLabel" title="添加图片（最多9张）">
+            <input type="file" id="imgInput" accept="image/*" multiple hidden />
+            <span class="img-add-ico">🖼️</span>
+            <span>图片</span>
+          </label>
+          <div class="composer-hint" id="imgHint"></div>
+          <button class="btn btn-primary" id="publishBtn" type="button">发布</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 编辑资料 弹窗 ============ -->
+  <div class="modal-mask" id="profileModal" hidden>
+    <div class="modal profile-modal" role="dialog" aria-modal="true" aria-label="编辑资料">
+      <button class="modal-close" data-close="profileModal" type="button" aria-label="关闭">✕</button>
+      <div class="modal-title">编辑个人资料</div>
+
+      <div class="profile-edit-avatar">
+        <div class="avatar avatar-xl" id="editAvatarPreview"></div>
+        <label class="btn btn-ghost btn-sm" for="avatarInput">更换头像</label>
+        <input type="file" id="avatarInput" accept="image/*" hidden />
+      </div>
+
+      <label class="field">
+        <span class="field-label">昵称</span>
+        <input type="text" id="editNickname" maxlength="20" />
+      </label>
+      <label class="field">
+        <span class="field-label">用户名（唯一，英文/数字/下划线）</span>
+        <input type="text" id="editUsername" maxlength="24" />
+      </label>
+      <label class="field">
+        <span class="field-label">个人简介</span>
+        <textarea id="editBio" rows="3" maxlength="120" placeholder="介绍一下自己吧～"></textarea>
+      </label>
+      <div class="form-error" id="profileError" hidden></div>
+      <button class="btn btn-primary btn-block btn-lg" id="saveProfileBtn" type="button">保存</button>
+    </div>
+  </div>
+
+  <!-- ============ 图片灯箱 ============ -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="上一张">‹</button>
+    <img class="lightbox-img" id="lightboxImg" alt="动态图片" />
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="下一张">›</button>
+    <div class="lightbox-index" id="lightboxIndex"></div>
+  </div>
+
+  <!-- ============ Toast 容器 ============ -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <!-- ============ 脚本（本地优先，部署到 GitHub Pages 后全部走相对路径） ============ -->
+  <script src="vendor/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
