@@ -1,0 +1,6 @@
+# 密钥与本地凭证，绝不提交
+.gh_token.txt
+数据库密码*.txt
+*.local
+.DS_Store
+Thumbs.db
